@@ -79,6 +79,7 @@ function drawSites(world, t0) {
       ctx.fillStyle = col;
       ctx.font = "10px ui-monospace, monospace";
       ctx.fillText(site.kind.label, site.x + rr + 6, site.y + 3);
+      // a logged site stops shouting: fade its label out as you fly away
       ctx.globalAlpha = 1;
     }
   }
@@ -195,6 +196,8 @@ function drawCompass(ship, target, dist) {
   const r = 62;
   const cx = ship.x + Math.cos(ang) * r;
   const cy = ship.y + Math.sin(ang) * r;
+  // the needle fades as the target comes into scan range, so it never hides the site
+  const near = dist <= 108;
   ctx.save();
   ctx.translate(cx, cy);
   ctx.rotate(ang);
@@ -204,7 +207,7 @@ function drawCompass(ship, target, dist) {
   ctx.lineTo(-4, -4.5);
   ctx.closePath();
   ctx.fillStyle = target.kind.colour;
-  ctx.globalAlpha = dist > 108 ? 0.42 : 0.95;
+  ctx.globalAlpha = near ? 0.35 : 0.95;
   ctx.fill();
   ctx.restore();
   ctx.globalAlpha = 1;
