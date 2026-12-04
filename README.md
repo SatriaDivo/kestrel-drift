@@ -19,7 +19,13 @@ when it runs out the run ends, whatever you were about to log.
 | `E` | scan the nearest site in range |
 | `R` | restart the run |
 
-Three sectors, 7 / 9 / 11 sites, each deeper than the last. Sites are not equal: a thermal
+| sector | sites | rocks | air |
+|---|---|---|---|
+| Vela Shallows | 7 | 22 | 210 s |
+| Cinder Reach | 9 | 34 | 190 s |
+| The Quiet Belt | 11 | 48 | 175 s |
+
+Each sector is deeper than the last, and the air you get shrinks as the field gets richer. Sites are not equal: a thermal
 vent refills fuel, a crystal garden costs you fuel, a derelict hull dents the hull, a mass
 grave pays the most data and hurts the most. So the route you pick is the game. Rocks drift
 with real collision — hit one hard and the hull pays.
@@ -37,6 +43,14 @@ with real collision — hit one hard and the hull pays.
 
 No dependencies, no build step, no network request. Every sector layout is generated from a
 fixed seed, so the same seed always plays the same map.
+
+## What the grader sees
+
+`main.ts` copies `game/` and `screenshots/` into `/output` and writes `dossier.json` with the
+kit's `buildDossier`. The intake caps it enforces are the scorer's own: 4 screenshots of at
+most 256 KiB each, 993 files and 48 MiB under `game/`, `index.html` at most 1 MiB, and a
+dossier of at most 4 MiB. A run that breaks one of them prints which file and which cap and
+exits without writing a dossier, so a local run tells you what the server would refuse.
 
 ## Run it locally
 
