@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kestrel Drift - a space exploration game</title>
+<style>
+  html,body{margin:0;height:100%;background:#05070f;overflow:hidden;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe3ff}
+  #wrap{position:relative;width:100vw;height:100vh}
+  canvas{display:block;width:100%;height:100%;cursor:crosshair}
+  .panel{position:absolute;background:rgba(8,14,26,.82);border:1px solid #1d3557;
+    border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.5;
+    backdrop-filter:blur(3px)}
+  #hud{left:14px;top:14px;min-width:196px}
+  #hud b{color:#7fd1ff;font-weight:600}
+  .bar{height:7px;border-radius:4px;background:#122238;margin:3px 0 7px;overflow:hidden}
+  .bar>i{display:block;height:100%;background:#3ddc97;transition:width .12s linear}
+  .bar.fuel>i{background:#ffb703}
+  .bar.hull>i{background:#ff5d73}
+  #log{right:14px;top:14px;width:286px;max-height:58vh;overflow:hidden}
+  #log h3{margin:0 0 6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#5c86b8}
+  #log ul{margin:0;padding:0;list-style:none}
+  #log li{padding:3px 0;border-bottom:1px dashed #14263f;color:#9fc2e8}
+  #log li:first-child{color:#7fd1ff}
+  #hint{left:50%;bottom:22px;transform:translateX(-50%);text-align:center;
+    font-size:12px;color:#8fb4dc}
+  kbd{background:#16263e;border:1px solid #29456b;border-radius:4px;padding:1px 5px;color:#cfe3ff}
+  #banner{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);
+    text-align:center;display:none;pointer-events:none}
+  #banner h1{margin:0;font-size:30px;letter-spacing:.22em;color:#7fd1ff;
+    text-shadow:0 0 22px rgba(80,190,255,.55)}
+  #banner p{margin:8px 0 0;color:#9fc2e8}
+  #clockv{color:#8ef0b0}
+  #title{position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:18px;
+    background:radial-gradient(ellipse at 50% 42%,rgba(20,44,78,.94),rgba(4,7,14,.97));
+    z-index:10;text-align:center;padding:24px}
+  #title h1{margin:0;font-size:44px;letter-spacing:.34em;color:#eaf6ff;
+    text-shadow:0 0 34px rgba(90,200,255,.6)}
+  #title h2{margin:0;font-size:12px;letter-spacing:.3em;text-transform:uppercase;
+    color:#5f9dd0;font-weight:500}
+  #title p{max-width:580px;margin:0;font-size:13px;line-height:1.75;color:#a8c8e6}
+  #title .go{margin-top:6px;font-size:12px;letter-spacing:.18em;color:#8ef0b0;
+    border:1px solid #2b5a48;border-radius:999px;padding:8px 22px;cursor:pointer;
+    background:rgba(20,52,40,.5)}
+  #title .go:hover{background:rgba(30,80,60,.7);color:#c9ffe7}
+  #title small{color:#4d7099;font-size:11px;letter-spacing:.1em}
+  body.titled #hud,body.titled #log,body.titled #hint{opacity:0;pointer-events:none}
+  #hud,#log,#hint{transition:opacity .3s linear}
+</style>
+</head>
+<body class="titled">
+<div id="wrap">
+  <canvas id="cv"></canvas>
+
+  <div class="panel" id="hud">
+    <div><b>KESTREL</b> <span id="mode">survey</span></div>
+    <div>air <span id="clockv">200s</span></div>
+    <div>fuel <span id="fuelv">100%</span></div>
+    <div class="bar fuel"><i id="fuelbar" style="width:100%"></i></div>
+    <div>hull <span id="hullv">100%</span></div>
+    <div class="bar hull"><i id="hullbar" style="width:100%"></i></div>
+    <div>sites <span id="sitev">0 / 0</span> &nbsp; data <span id="datav">0</span></div>
+    <div>sector <span id="sectv">-</span></div>
+  </div>
+
+  <div class="panel" id="log">
+    <h3>discovery log</h3>
+    <ul id="loglist"><li>No signal logged yet.</li></ul>
+  </div>
+
+  <div class="panel" id="hint">
+    <kbd>W A S D</kbd> / arrows thrust &middot; <kbd>E</kbd> scan nearby site &middot;
+    <kbd>Shift</kbd> boost &middot; <kbd>R</kbd> restart
+  </div>
+
+  <div id="banner"><h1 id="bt">SURVEY COMPLETE</h1><p id="bs"></p></div>
+
+  <div id="title">
+    <h2>a survey run</h2>
+    <h1>KESTREL DRIFT</h1>
+    <p>Three sectors of dead rock and old wreckage. Fly the drone, hold station over a site,
+       log what it holds, and be back before your air runs out. Fuel is finite, hull is
+       thin, and every site you log changes what the next jump is worth.</p>
+    <button class="go" id="startbtn">BEGIN SURVEY</button>
+    <small>W A S D thrust &middot; E scan &middot; Shift boost &middot; R restart</small>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
