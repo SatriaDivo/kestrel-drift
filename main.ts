@@ -16,6 +16,12 @@ const caps = {
   game_path_max_bytes: 1000,
 };
 
+// an entry with no page is not a game: stop before writing a dossier that claims otherwise
+if (!existsSync(join(here, "game", "index.html"))) {
+  console.error("main.ts: game/index.html is missing, nothing to hand in");
+  process.exit(1);
+}
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, "game"), join(out, "game"), { recursive: true });
 const shots = join(here, "screenshots");
