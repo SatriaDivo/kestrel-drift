@@ -92,10 +92,15 @@ function scan() {
   const s = n.site;
   s.logged = true;
   S.found++;
-  S.data += s.kind.data;
+  // a site pays more the further it sits from the drop point, so the far side of the
+  // map is worth the fuel it costs: 1x near the middle, up to 2x out at the rim
+  const reach = Math.min(1, Math.hypot(s.x - WORLD / 2, s.y - WORLD / 2) / (WORLD * 0.55));
+  const worth = Math.max(1, Math.round(s.kind.data * (1 + reach)));
+  S.data += worth;
   if (s.kind.fuel) ship.fuel = Math.max(0, Math.min(100, ship.fuel + s.kind.fuel));
   if (s.kind.hull) ship.hull = Math.max(0, Math.min(100, ship.hull + s.kind.hull));
-  logLine(s.name + " logged, +" + s.kind.data + " data", s.kind.colour);
+  const tag = reach > 0.66 ? " [deep]" : reach > 0.33 ? " [outer]" : "";
+  logLine(s.name + tag + " logged, +" + worth + " data", s.kind.colour);
   if (S.found === S.world.sites.length) {
     logLine("sector cleared", "#3ddc97");
     setTimeout(nextSector, 420);

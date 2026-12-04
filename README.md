@@ -11,6 +11,14 @@ Fly a survey drone through dead rock and old wreckage. Hold station over a site,
 and the site's discovery goes into the log and its data into your total. Air is the clock:
 when it runs out the run ends, whatever you were about to log.
 
+Two more rules make a run worth planning. A site pays more the further it sits from the drop
+point — up to double at the rim, and the log tags those grabs `[outer]` and `[deep]`. Clearing
+a sector early banks `+10 data` and carries 35% of your remaining air into the next sector,
+capped at 60 seconds, so a fast clean sweep is worth more than a slow thorough one.
+
+Each sector is seeded, so its sites, rocks and clouds land in the same place every run, and
+the same route scores the same total.
+
 ## How it plays
 
 | key | action |

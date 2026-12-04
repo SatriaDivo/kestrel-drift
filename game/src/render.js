@@ -243,11 +243,35 @@ function drawMinimap(ship, world) {
   ctx.fillText("SECTOR MAP", x0 + 6, y0 - 6);
 }
 
+function drawClouds(world, camX, camY) {
+  // painted before the stars: big, very faint radial washes that give the sector depth.
+  // they move at 0.45x the camera, so they read as a layer well behind the field.
+  // position = (cloud - camera) * factor + screen centre: that keeps them anchored
+  // around the ship instead of sliding off the map when the ship flies far out.
+  const cx0 = W / 2;
+  const cy0 = H / 2;
+  for (const c of world.clouds) {
+    const px = (c.x - camX) * 0.45 + cx0;
+    const py = (c.y - camY) * 0.45 + cy0;
+    if (px < -c.r || px > W + c.r || py < -c.r || py > H + c.r) continue;
+    const g = ctx.createRadialGradient(px, py, c.r * 0.08, px, py, c.r);
+    g.addColorStop(0, `hsla(${c.hue}, 68%, 52%, ${c.alpha * 2.6})`);
+    g.addColorStop(0.35, `hsla(${c.hue}, 62%, 44%, ${c.alpha * 1.7})`);
+    g.addColorStop(0.7, `hsla(${c.hue}, 56%, 34%, ${c.alpha * 0.8})`);
+    g.addColorStop(1, `hsla(${c.hue}, 50%, 26%, 0)`);
+    ctx.beginPath();
+    ctx.arc(px, py, c.r, 0, 6.2832);
+    ctx.fillStyle = g;
+    ctx.fill();
+  }
+}
+
 export function frame(ship, world, t0, thrusting, target, dist) {
   const camX = ship.x - W / 2;
   const camY = ship.y - H / 2;
   ctx.fillStyle = "#05070f";
   ctx.fillRect(0, 0, W, H);
+  drawClouds(world, camX, camY);
   drawStars(camX, camY);
 
   ctx.save();

@@ -4,9 +4,9 @@
 export const WORLD = 2500;
 
 export const SECTORS = [
-  { name: "Vela Shallows", seed: 20887, sites: 7, rocks: 22, oxygen: 210 },
-  { name: "Cinder Reach", seed: 39985, sites: 9, rocks: 34, oxygen: 190 },
-  { name: "The Quiet Belt", seed: 12021, sites: 11, rocks: 48, oxygen: 175 },
+  { name: "Vela Shallows", seed: 20887, sites: 7, rocks: 22, oxygen: 210, hue: 205 },
+  { name: "Cinder Reach", seed: 39985, sites: 9, rocks: 34, oxygen: 190, hue: 22 },
+  { name: "The Quiet Belt", seed: 12021, sites: 11, rocks: 48, oxygen: 175, hue: 288 },
 ];
 
 export const KINDS = [
@@ -31,6 +31,18 @@ export function buildSector(def) {
   const rand = rng(def.seed);
   const sites = [];
   const rocks = [];
+  // gas clouds: a handful of soft blobs the renderer paints behind everything, so a
+  // sector reads as a place with depth instead of an empty black field
+  const clouds = [];
+  for (let i = 0; i < 5; i++) {
+    clouds.push({
+      x: rand() * WORLD,
+      y: rand() * WORLD,
+      r: 420 + rand() * 520,
+      hue: def.hue + (rand() - 0.5) * 46,
+      alpha: 0.16 + rand() * 0.2,
+    });
+  }
   // three sites sit within reach of the drop point, so the first minute always has a target
   const near = [[0.5, 0.34], [0.31, 0.55], [0.66, 0.62]];
   for (let i = 0; i < 3 && i < def.sites; i++) {
@@ -74,7 +86,7 @@ export function buildSector(def) {
     }
     rocks.push({ x, y, r: 22 + rand() * 46, spin: rand() * Math.PI, phase: rand() * 6.28 });
   }
-  return { sites, rocks };
+  return { sites, rocks, clouds };
 }
 
 export const ship = { x: WORLD / 2, y: WORLD / 2, vx: 0, vy: 0, a: -Math.PI / 2, fuel: 100, hull: 100 };
