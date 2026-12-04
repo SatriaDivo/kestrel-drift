@@ -6,7 +6,8 @@ import { fileURLToPath } from "node:url";
 import { buildDossier, DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError } from "./vendor/makefun-game.ts";
 
 const here = fileURLToPath(new URL(".", import.meta.url));
-const out = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+// the grader sets MAKEFUN_OUTPUT_DIR; a bare `node main.ts out` is the local equivalent
+const out = process.argv[2] || process.env.MAKEFUN_OUTPUT_DIR || "/output";
 
 const caps = {
   text_max_bytes: 163840,
