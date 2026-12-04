@@ -26,6 +26,11 @@ function reset() {
   S.found = 0;
   S.over = false;
   S.oxygen = SECTORS[0].oxygen;
+  // the air bar fills against whatever this sector started with, carry-over included
+  S.airStart = S.oxygen;
+  // a fresh run gets its one dry-tank warning back: the flag lives at module scope, so
+  // without this a restart inherits the silence from the run before it
+  dryTankWarned = false;
   ship.x = WORLD / 2;
   ship.y = WORLD / 2;
   ship.vx = 0;
@@ -57,6 +62,7 @@ function nextSector() {
   // carry the air you saved: a clean sector pays a bonus, a slow one does not
   const saved = Math.max(0, S.oxygen);
   S.oxygen = SECTORS[S.sectorIndex].oxygen + Math.min(60, Math.round(saved * 0.35));
+  S.airStart = S.oxygen;
   S.found = 0;
   S.data += 10;
   logLine("jump to " + SECTORS[S.sectorIndex].name + ", +10 data for a clean sector", "#7fd1ff");
@@ -152,7 +158,14 @@ function warnDryTank() {
   if (ship.fuel > 0) { dryTankWarned = false; return; }
   if (wantsThrust && !dryTankWarned) {
     dryTankWarned = true;
-    logLine("fuel dry, sweep a fuel site to refill", "#ffb347");
+    // only promise a refill when one still exists on this map: telling a player to sweep a
+    // vent they have already logged sends them hunting for something that is not there
+    const ventsLeft = S.world && S.world.sites.some(s => !s.logged && s.kind.fuel > 0);
+    if (ventsLeft) {
+      logLine("fuel dry, sweep a fuel site to refill", "#ffb347");
+    } else {
+      logLine("fuel dry, no vents left, RCS crawl engaged", "#ffb347");
+    }
   }
 }
 

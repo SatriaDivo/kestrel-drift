@@ -11,14 +11,15 @@
   .panel{position:absolute;background:rgba(8,14,26,.88);border:1px solid #1d3557;
     border-radius:8px;padding:11px 13px;font-size:16px;line-height:1.45;
     backdrop-filter:blur(3px)}
-  #hud{left:14px;top:14px;min-width:214px}
-  #hud b{color:#7fd1ff;font-weight:700}
-  .bar{height:9px;border-radius:4px;background:#122238;margin:4px 0 8px;overflow:hidden}
+  #hud{left:14px;top:14px;min-width:250px;font-size:19px;line-height:1.5}
+  #hud b{color:#7fd1ff;font-weight:700;font-size:20px}
+  .bar{height:10px;border-radius:5px;background:#122238;margin:5px 0 9px;overflow:hidden}
   .bar>i{display:block;height:100%;background:#3ddc97;transition:width .12s linear}
+  .bar.air>i{background:#5fd0ff}
   .bar.fuel>i{background:#ffb703}
   .bar.hull>i{background:#ff5d73}
-  #log{right:14px;top:14px;width:330px;max-height:58vh;overflow:hidden}
-  #log h3{margin:0 0 7px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#7fa8d4}
+  #log{right:14px;top:14px;width:390px;max-height:60vh;overflow:hidden;font-size:17px}
+  #log h3{margin:0 0 8px;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:#7fa8d4}
   #log ul{margin:0;padding:0;list-style:none}
   #log li{padding:4px 0;border-bottom:1px dashed #14263f;color:#b6d3f2}
   #log li:first-child{color:#7fd1ff}
@@ -56,6 +57,7 @@
   <div class="panel" id="hud">
     <div><b>KESTREL</b> <span id="mode">survey</span></div>
     <div>air <span id="clockv">200s</span></div>
+    <div class="bar air"><i id="airbar" style="width:100%"></i></div>
     <div>fuel <span id="fuelv">100%</span></div>
     <div class="bar fuel"><i id="fuelbar" style="width:100%"></i></div>
     <div>hull <span id="hullv">100%</span></div>

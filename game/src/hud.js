@@ -7,6 +7,8 @@ const el = {
   fuelBar: document.getElementById("fuelbar"),
   hull: document.getElementById("hullv"),
   hullBar: document.getElementById("hullbar"),
+  airBar: document.getElementById("airbar"),
+  oxygenMax: 200,
   site: document.getElementById("sitev"),
   data: document.getElementById("datav"),
   sector: document.getElementById("sectv"),
@@ -45,6 +47,13 @@ export function refresh(ship, S, sectorName) {
   el.sector.textContent = sectorName || "-";
   el.mode.textContent = S.over ? "idle" : "survey";
   if (el.clock) el.clock.textContent = Math.max(0, Math.round(S.oxygen)) + "s";
+  // air is the only resource that ends the run by itself, so it gets a bar of its own.
+  // measured against the sector's starting oxygen, not a constant, so a full bar means
+  // "as much as this sector gave you"
+  if (el.airBar) {
+    const airMax = (S.airStart || el.oxygenMax);
+    el.airBar.style.width = Math.max(0, Math.min(100, (S.oxygen / airMax) * 100)) + "%";
+  }
 }
 
 export function banner(title, text) {

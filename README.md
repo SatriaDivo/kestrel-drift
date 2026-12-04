@@ -18,8 +18,10 @@ capped at 60 seconds, so a fast clean sweep is worth more than a slow thorough o
 
 Fuel is the route decision. A thermal vent fills the tank outright, one vent is guaranteed
 close to the drop and one more out among the far sites, and coasting costs nothing — so the
-question is never whether you can get home, it is how much map you spend the tank on. Every
-sector is seeded, so its sites, rocks and clouds land in the same place every run.
+question is never whether you can get home, it is how much map you spend the tank on. Burn
+the last vent and the RCS still gives you a slow crawl, so a dry tank costs you air rather
+than ending the run. Every sector is seeded, so its sites, rocks and clouds land in the same
+place every run.
 
 ## How it plays
 
