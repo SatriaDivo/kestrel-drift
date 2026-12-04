@@ -1,4 +1,6 @@
 // hud.js - every DOM write and the discovery log. The only file that touches the page.
+import { FUEL_MAX } from "./state.js";
+
 const el = {
   mode: document.getElementById("mode"),
   fuel: document.getElementById("fuelv"),
@@ -31,8 +33,11 @@ export function clearLog(text) {
 }
 
 export function refresh(ship, S, sectorName) {
-  el.fuel.textContent = Math.round(ship.fuel) + "%";
-  el.fuelBar.style.width = Math.max(0, Math.min(100, ship.fuel)) + "%";
+  // fuel is stored in units up to FUEL_MAX; the HUD speaks in percent so the bar and the
+  // number always agree, whatever the tank size is
+  const fuelPct = Math.max(0, Math.min(100, (ship.fuel / FUEL_MAX) * 100));
+  el.fuel.textContent = Math.round(fuelPct) + "%";
+  el.fuelBar.style.width = fuelPct + "%";
   el.hull.textContent = Math.round(ship.hull) + "%";
   el.hullBar.style.width = Math.max(0, Math.min(100, ship.hull)) + "%";
   el.site.textContent = S.found + " / " + (S.world ? S.world.sites.length : 0);

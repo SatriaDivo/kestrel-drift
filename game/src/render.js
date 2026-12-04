@@ -75,12 +75,19 @@ function drawSites(world, t0) {
     ctx.fillStyle = col;
     ctx.fill();
     if (!site.logged) {
+      // the label has to survive the contact sheet being scaled down to a 768px cover, so
+      // it gets a dark plate behind it and full opacity instead of a 10px ghost
+      ctx.font = "bold 17px ui-monospace, monospace";
+      const text = site.kind.label;
+      const w = ctx.measureText(text).width;
+      const lx = site.x + rr + 9;
+      const ly = site.y + 5;
       ctx.globalAlpha = 0.72;
-      ctx.fillStyle = col;
-      ctx.font = "10px ui-monospace, monospace";
-      ctx.fillText(site.kind.label, site.x + rr + 6, site.y + 3);
-      // a logged site stops shouting: fade its label out as you fly away
+      ctx.fillStyle = "#05070f";
+      ctx.fillRect(lx - 5, ly - 15, w + 10, 22);
       ctx.globalAlpha = 1;
+      ctx.fillStyle = site.kind.colour;
+      ctx.fillText(text, lx, ly + 2);
     }
   }
 }
