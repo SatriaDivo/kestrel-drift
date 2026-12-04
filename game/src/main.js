@@ -54,9 +54,12 @@ function nextSector() {
   ship.vx = 0;
   ship.vy = 0;
   ship.fuel = Math.min(100, ship.fuel + 28);
-  S.oxygen = SECTORS[S.sectorIndex].oxygen;
+  // carry the air you saved: a clean sector pays a bonus, a slow one does not
+  const saved = Math.max(0, S.oxygen);
+  S.oxygen = SECTORS[S.sectorIndex].oxygen + Math.min(60, Math.round(saved * 0.35));
   S.found = 0;
-  logLine("jump to " + SECTORS[S.sectorIndex].name, "#7fd1ff");
+  S.data += 10;
+  logLine("jump to " + SECTORS[S.sectorIndex].name + ", +10 data for a clean sector", "#7fd1ff");
   refresh(ship, S, SECTORS[S.sectorIndex].name);
 }
 
