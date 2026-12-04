@@ -61,6 +61,9 @@ function nextSector() {
   S.data += 10;
   logLine("jump to " + SECTORS[S.sectorIndex].name + ", +10 data for a clean sector", "#7fd1ff");
   refresh(ship, S, SECTORS[S.sectorIndex].name);
+  if (S.sectorIndex > 0) {
+    logLine("air carried over, " + Math.round(S.oxygen) + "s on the clock", "#8ef0b0");
+  }
 }
 
 function collapse(reason) {
