@@ -116,35 +116,54 @@ function drawRocks(world, t0) {
       else ctx.lineTo(x, y);
     }
     ctx.closePath();
-    const g = ctx.createLinearGradient(rock.x - rock.r, rock.y - rock.r, rock.x + rock.r, rock.y + rock.r);
-    g.addColorStop(0, "#2b3d59");
-    g.addColorStop(0.55, "#1c2a40");
-    g.addColorStop(1, "#0f1a2b");
+    // three-stop gradient plus a hard terminator: the light comes from the upper left,
+    // so every rock reads as a lit solid with a dark far side instead of a flat disc
+    const g = ctx.createLinearGradient(rock.x - rock.r * 0.9, rock.y - rock.r,
+                                       rock.x + rock.r * 0.8, rock.y + rock.r);
+    g.addColorStop(0, "#546b87");
+    g.addColorStop(0.28, "#33455f");
+    g.addColorStop(0.62, "#1b2739");
+    g.addColorStop(1, "#0c1523");
     ctx.fillStyle = g;
     ctx.fill();
-    ctx.strokeStyle = "#44698f";
-    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = "#5f83aa";
+    ctx.lineWidth = 1.6;
     ctx.stroke();
-    // one lit facet so the shape reads as a solid, not a flat disc
+    // lit facet: a smaller polygon offset toward the light, so the edge catches it
     ctx.beginPath();
     for (let i = 0; i < 8; i++) {
       const ang = rock.spin + (i / 8) * 6.2832;
-      const rad = rock.r * pts[i] * 0.58 * wob;
-      const x = rock.x - rock.r * 0.16 + Math.cos(ang) * rad;
-      const y = rock.y - rock.r * 0.18 + Math.sin(ang) * rad;
+      const rad = rock.r * pts[i] * 0.62 * wob;
+      const x = rock.x - rock.r * 0.22 + Math.cos(ang) * rad;
+      const y = rock.y - rock.r * 0.24 + Math.sin(ang) * rad;
       if (i === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }
     ctx.closePath();
-    ctx.fillStyle = "rgba(95,140,190,.18)";
+    ctx.fillStyle = "rgba(126,168,214,.22)";
     ctx.fill();
+    // crater pockmarks: two small dark pits, deterministic per rock
+    for (let k = 0; k < 2; k++) {
+      const ca = rock.spin * 1.7 + k * 2.4 + rock.phase;
+      const cr = rock.r * (0.16 + 0.1 * k);
+      ctx.beginPath();
+      ctx.arc(rock.x + Math.cos(ca) * rock.r * 0.34,
+              rock.y + Math.sin(ca) * rock.r * 0.3,
+              cr, 0, 6.2832);
+      ctx.fillStyle = "rgba(6,12,22,.45)";
+      ctx.fill();
+    }
   }
 }
 
 function drawShip(ship, thrusting) {
+  // the hull is drawn at 1.9x the physics radius: at 1280x720 a true-to-scale drone
+  // reads as a cursor, and the ship has to be the thing the eye lands on first
+  const K = 1.9;
   ctx.save();
   ctx.translate(ship.x, ship.y);
   ctx.rotate(ship.a + Math.PI / 2);
+  ctx.scale(K, K);
   if (thrusting) {
     const flare = 26 + Math.random() * 12;
     const g = ctx.createRadialGradient(0, 16, 2, 0, 16, flare);
@@ -163,23 +182,43 @@ function drawShip(ship, thrusting) {
     ctx.fillStyle = "#ffe9a8";
     ctx.fill();
   }
+  // wings first, so the nose sits on top of them
   ctx.beginPath();
-  ctx.moveTo(0, -21);
-  ctx.lineTo(13, 14);
-  ctx.lineTo(0, 7);
-  ctx.lineTo(-13, 14);
+  ctx.moveTo(0, -9);
+  ctx.lineTo(21, 20);
+  ctx.lineTo(9, 17);
+  ctx.lineTo(0, 22);
+  ctx.lineTo(-9, 17);
+  ctx.lineTo(-21, 20);
+  ctx.closePath();
+  ctx.fillStyle = "#8fa8c4";
+  ctx.fill();
+  ctx.strokeStyle = "#3f5a78";
+  ctx.lineWidth = 1.4;
+  ctx.stroke();
+  // hull
+  ctx.beginPath();
+  ctx.moveTo(0, -24);
+  ctx.lineTo(8.5, 6);
+  ctx.lineTo(0, 15);
+  ctx.lineTo(-8.5, 6);
   ctx.closePath();
   ctx.fillStyle = "#eef6ff";
   ctx.fill();
   ctx.strokeStyle = "#8fdcff";
   ctx.lineWidth = 2;
   ctx.stroke();
+  // cockpit
   ctx.beginPath();
-  ctx.moveTo(0, -13);
-  ctx.lineTo(5, 6);
-  ctx.lineTo(-5, 6);
+  ctx.moveTo(0, -15);
+  ctx.lineTo(4.6, 3);
+  ctx.lineTo(-4.6, 3);
   ctx.closePath();
   ctx.fillStyle = "#1d3557";
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(0, 7.5, 2.4, 0, 6.2832);
+  ctx.fillStyle = "#5fd0ff";
   ctx.fill();
   ctx.restore();
 

@@ -82,6 +82,8 @@ function nearestSite() {
   return best ? { site: best, dist: bestD } : null;
 }
 
+// logSite: the one verb the player owns. Hold near a site, press E, and the nearest
+// site inside scan range is logged, paid, and tagged by how far out it sits.
 function scan() {
   if (S.over || !S.world) return;
   const n = nearestSite();
